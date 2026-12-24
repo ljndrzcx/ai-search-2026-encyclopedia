@@ -949,10 +949,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     vw = window.innerWidth;
     vh = window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(vw * dpr);
-    canvas.height = Math.floor(vh * dpr);
+    canvas.width = Math.max(1, Math.ceil(vw * dpr));
+    canvas.height = Math.max(1, Math.ceil(vh * dpr));
     canvas.style.width = vw + 'px';
     canvas.style.height = vh + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
   cam.scale = Math.max(0.24, Math.min(1.6, fitScale()));
@@ -1547,13 +1548,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     // Comets
     if (!reducedMotion && now >= nextCometAt) spawnComet(now);
 
+    // 0. Guard against live viewport/DPR changes (e.g., dragging window between monitors or zoom)
+    const curDpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (window.innerWidth !== vw || window.innerHeight !== vh || curDpr !== dpr) {
+      resize();
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(-2, -2, vw + 4, vh + 4);
+
     // 1. Deep cosmic background gradient
     const bgGrad = ctx.createRadialGradient(vw * 0.48, vh * 0.42, 40, vw * 0.5, vh * 0.5, Math.max(vw, vh) * 0.85);
     bgGrad.addColorStop(0, '#0a1228');
     bgGrad.addColorStop(0.55, '#050918');
     bgGrad.addColorStop(1, '#02040b');
     ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, vw, vh);
+    ctx.fillRect(-1, -1, vw + 2, vh + 2);
 
     // Subtle diagonal Milky Way cosmic band with slight parallax
     ctx.save();
