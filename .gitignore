@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.encyclopedia_cache.sqlite*
+work/http_cache/
+work/videos/
+.DS_Store
