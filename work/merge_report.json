@@ -1,0 +1,353 @@
+{
+  "generated_at": "2026-12-24",
+  "included_videos": 51,
+  "raw_extracted_mentions": 732,
+  "final_unique_entries": 625,
+  "overlap_merges_count": 107,
+  "overlap_merges_sample": [
+    {
+      "family": "openai-gpt-codex",
+      "regime": "closed",
+      "previous_name": "GPT-5.3-Codex",
+      "updated_name": "GPT-5.3-Codex",
+      "video_date": "2026-02-15"
+    },
+    {
+      "family": "ltx",
+      "regime": "open",
+      "previous_name": "LTX2",
+      "updated_name": "Just Dub It",
+      "video_date": "2026-02-15"
+    },
+    {
+      "family": "qwen-llm",
+      "regime": "open",
+      "previous_name": "Qwen 3.5",
+      "updated_name": "Qwen 3.5",
+      "video_date": "2026-03-08"
+    },
+    {
+      "family": "ltx",
+      "regime": "open",
+      "previous_name": "Just Dub It",
+      "updated_name": "LTX 2.3",
+      "video_date": "2026-03-08"
+    },
+    {
+      "family": "huggingface-js",
+      "regime": "open",
+      "previous_name": "Flux 2 Klein KV",
+      "updated_name": "Anima V2",
+      "video_date": "2026-03-15"
+    },
+    {
+      "family": "claude-opus",
+      "regime": "closed",
+      "previous_name": "Claude Opus 4.6",
+      "updated_name": "Claude Opus 4.7",
+      "video_date": "2026-04-19"
+    },
+    {
+      "family": "qwen-llm",
+      "regime": "open",
+      "previous_name": "Qwen 3.5",
+      "updated_name": "Qwen 3.6 35B-A3B",
+      "video_date": "2026-04-19"
+    },
+    {
+      "family": "openai-gpt",
+      "regime": "closed",
+      "previous_name": "GPT-5.4",
+      "updated_name": "GPT-5.5",
+      "video_date": "2026-04-26"
+    },
+    {
+      "family": "qwen-llm",
+      "regime": "open",
+      "previous_name": "Qwen 3.6 35B-A3B",
+      "updated_name": "Qwen 3.6 27B",
+      "video_date": "2026-04-26"
+    },
+    {
+      "family": "moonshot-kimi",
+      "regime": "open",
+      "previous_name": "Kimi K2.5",
+      "updated_name": "Kimi K2.6",
+      "video_date": "2026-04-26"
+    },
+    {
+      "family": "xiaomi-mimo",
+      "regime": "closed",
+      "previous_name": "MiMo V2 Pro",
+      "updated_name": "MiMo V2.5 Pro",
+      "video_date": "2026-04-26"
+    },
+    {
+      "family": "nemotron",
+      "regime": "open",
+      "previous_name": "Nemotron 3 Super",
+      "updated_name": "Nemotron 3 Nano Omni",
+      "video_date": "2026-05-03"
+    },
+    {
+      "family": "ltx",
+      "regime": "open",
+      "previous_name": "LTX 2.3",
+      "updated_name": "Scenema",
+      "video_date": "2026-05-17"
+    },
+    {
+      "family": "ltx",
+      "regime": "open",
+      "previous_name": "Scenema",
+      "updated_name": "DramaBox",
+      "video_date": "2026-05-17"
+    },
+    {
+      "family": "ltx",
+      "regime": "open",
+      "previous_name": "DramaBox",
+      "updated_name": "Just Dub it",
+      "video_date": "2026-05-17"
+    },
+    {
+      "family": "hy-mt",
+      "regime": "open",
+      "previous_name": "Hy MT",
+      "updated_name": "HY-MT2",
+      "video_date": "2026-05-24"
+    },
+    {
+      "family": "huggingface-js",
+      "regime": "open",
+      "previous_name": "Anima V2",
+      "updated_name": "LongCat avatar 1.5",
+      "video_date": "2026-05-24"
+    },
+    {
+      "family": "qwen-llm",
+      "regime": "closed",
+      "previous_name": "Qwen3-Max-Thinking",
+      "updated_name": "Qwen 3.7 Plus",
+      "video_date": "2026-06-07"
+    },
+    {
+      "family": "zai-glm",
+      "regime": "open",
+      "previous_name": "GLM-5",
+      "updated_name": "GLM-5.2",
+      "video_date": "2026-06-21"
+    },
+    {
+      "family": "telestyle",
+      "regime": "open",
+      "previous_name": "Telestyle",
+      "updated_name": "Telestyle V2",
+      "video_date": "2026-06-21"
+    },
+    {
+      "family": "dreamx-world",
+      "regime": "open",
+      "previous_name": "DreamX",
+      "updated_name": "DreamX World",
+      "video_date": "2026-06-21"
+    },
+    {
+      "family": "ltx",
+      "regime": "open",
+      "previous_name": "Just Dub it",
+      "updated_name": "LTX Trainer",
+      "video_date": "2026-06-21"
+    },
+    {
+      "family": "happyhorse",
+      "regime": "closed",
+      "previous_name": "HappyHorse",
+      "updated_name": "HappyHorse",
+      "video_date": "2026-06-28"
+    },
+    {
+      "family": "openai-gpt",
+      "regime": "closed",
+      "previous_name": "GPT-5.5",
+      "updated_name": "GPT-5.6 Sol",
+      "video_date": "2026-06-28"
+    },
+    {
+      "family": "claude-fable",
+      "regime": "closed",
+      "previous_name": "Claude Fable 5",
+      "updated_name": "Claude Fable 5",
+      "video_date": "2026-07-05"
+    },
+    {
+      "family": "lingbot-world",
+      "regime": "open",
+      "previous_name": "Lingbot World",
+      "updated_name": "LingBot World 2",
+      "video_date": "2026-07-12"
+    },
+    {
+      "family": "xai-grok",
+      "regime": "closed",
+      "previous_name": "Grok 4.3",
+      "updated_name": "Grok 4.5",
+      "video_date": "2026-07-12"
+    },
+    {
+      "family": "openai-gpt",
+      "regime": "closed",
+      "previous_name": "GPT-5.6 Sol",
+      "updated_name": "GPT-5.6",
+      "video_date": "2026-07-12"
+    },
+    {
+      "family": "bonsai-demo",
+      "regime": "open",
+      "previous_name": "Ternary Bonsai",
+      "updated_name": "Bonsai 27B",
+      "video_date": "2026-07-19"
+    },
+    {
+      "family": "moonshot-kimi",
+      "regime": "open",
+      "previous_name": "Kimi K2.6",
+      "updated_name": "Kimi K3",
+      "video_date": "2026-07-19"
+    },
+    {
+      "family": "nemotron",
+      "regime": "open",
+      "previous_name": "Nemotron 3 Nano Omni",
+      "updated_name": "Nemotron Embed",
+      "video_date": "2026-07-19"
+    },
+    {
+      "family": "automodel",
+      "regime": "open",
+      "previous_name": "Gemma 4",
+      "updated_name": "Laguna S2.1",
+      "video_date": "2026-07-26"
+    },
+    {
+      "family": "tae-bench",
+      "regime": "open",
+      "previous_name": "MiniMax M3",
+      "updated_name": "Kimi K3",
+      "video_date": "2026-08-02"
+    },
+    {
+      "family": "tinker-cookbook",
+      "regime": "open",
+      "previous_name": "Inkling",
+      "updated_name": "Inkling Small",
+      "video_date": "2026-08-02"
+    },
+    {
+      "family": "qwen-llm",
+      "regime": "open",
+      "previous_name": "Qwen 3.6 27B",
+      "updated_name": "Qwen 3.8 27B",
+      "video_date": "2026-08-16"
+    },
+    {
+      "family": "scope",
+      "regime": "open",
+      "previous_name": "Scope",
+      "updated_name": "Scope",
+      "video_date": "2026-08-16"
+    },
+    {
+      "family": "deepseek",
+      "regime": "open",
+      "previous_name": "Deepseek V4 Flash 0731",
+      "updated_name": "Deepseek V4 0813",
+      "video_date": "2026-08-16"
+    },
+    {
+      "family": "xai-grok",
+      "regime": "closed",
+      "previous_name": "Grok 4.5",
+      "updated_name": "Grok 4.6",
+      "video_date": "2026-08-16"
+    },
+    {
+      "family": "tae-bench",
+      "regime": "open",
+      "previous_name": "Kimi K3",
+      "updated_name": "Qwen 3.8 max",
+      "video_date": "2026-08-16"
+    },
+    {
+      "family": "ltx",
+      "regime": "open",
+      "previous_name": "LTX Trainer",
+      "updated_name": "LTX 2.5",
+      "video_date": "2026-08-16"
+    }
+  ],
+  "dual_regime_splits": [
+    {
+      "family": "krea",
+      "open_id": "krea-2",
+      "open_name": "Krea2",
+      "closed_id": "krea-3",
+      "closed_name": "Krea 3"
+    },
+    {
+      "family": "qwen-llm",
+      "open_id": "qwen-4-open",
+      "open_name": "Qwen4-35B-A3B",
+      "closed_id": "qwen-4-max-cloud",
+      "closed_name": "Qwen4-Max"
+    },
+    {
+      "family": "tencent-hy-llm",
+      "open_id": "tencent-hy4-open",
+      "open_name": "Tencent HY4 Preview (Open Weights)",
+      "closed_id": "tencent-hy4",
+      "closed_name": "Tencent HY4"
+    }
+  ],
+  "excluded_total": 329,
+  "excluded_by_reason": {
+    "paper_no_code": 189,
+    "sponsor": 51,
+    "coming_soon_unreleased": 39,
+    "not_a_tool_or_service": 29,
+    "enterprise_only": 11,
+    "dead_link": 8,
+    "closed_waitlist": 2
+  },
+  "category_counts": {
+    "3d_world": 99,
+    "video_gen": 88,
+    "image_gen": 78,
+    "llm": 63,
+    "robotics": 41,
+    "coding": 41,
+    "voice_tts": 40,
+    "agents": 37,
+    "audio_music": 33,
+    "other": 33,
+    "infra_runtime": 22,
+    "science_med": 18,
+    "vision_ocr": 13,
+    "productivity": 9,
+    "search_rag": 4,
+    "security": 3,
+    "data_eval": 3
+  },
+  "pricing_counts": {
+    "free_oss": 547,
+    "freemium": 46,
+    "usage_based_api": 25,
+    "free": 6,
+    "paid_consumer": 1
+  },
+  "open_source_counts": {
+    "true": 379,
+    "open_weights": 173,
+    "false": 73
+  }
+}
