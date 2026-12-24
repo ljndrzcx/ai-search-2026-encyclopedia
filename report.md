@@ -17,9 +17,9 @@
 | Recopilaciones semanales procesadas | 51 |
 | Menciones válidas extraídas (antes de fusionar) | 732 |
 | Fusiones cronológicas por superposición | 107 |
-| Familias separadas por cambio de reglas (abierto/local vs. cerrado/cloud) | 3 |
-| **Entradas únicas en `ai_search_2026_encyclopedia.csv`** | **625** |
-| Total de descartes registrados en `work/excluded.jsonl` | 329 |
+| Familias separadas por cambio de reglas (abierto/local vs. cerrado/cloud) | 1 |
+| **Entradas únicas en `ai_search_2026_encyclopedia.csv`** | **389** |
+| Total de descartes registrados en `work/excluded.jsonl` | 565 |
 | URLs únicas verificadas en vivo (`work/http_cache/`) | 998 |
 | Repositorios GitHub consultados vía API (`gh api`) | 900 (881 OK) |
 | Ítems de Hugging Face consultados vía API | 932 (645 OK; HTTP 429 en resto) |
@@ -29,32 +29,27 @@
 
 | Categoría | Entradas |
 |---|---:|
-| `3d_world` | 99 |
-| `video_gen` | 88 |
-| `image_gen` | 78 |
-| `llm` | 63 |
-| `robotics` | 41 |
-| `coding` | 41 |
-| `voice_tts` | 40 |
-| `agents` | 37 |
-| `audio_music` | 33 |
-| `other` | 33 |
-| `infra_runtime` | 22 |
-| `science_med` | 18 |
-| `vision_ocr` | 13 |
-| `productivity` | 9 |
+| `3d_world` | 67 |
+| `image_gen` | 59 |
+| `llm` | 56 |
+| `video_gen` | 53 |
+| `voice_tts` | 36 |
+| `agents` | 33 |
+| `coding` | 32 |
+| `audio_music` | 28 |
+| `vision_ocr` | 12 |
+| `productivity` | 6 |
 | `search_rag` | 4 |
 | `security` | 3 |
-| `data_eval` | 3 |
 
 ### Distribución por modelo de precios y apertura
 
 | `pricing_model` | Entradas | | `open_source` | Entradas |
 |---|---:|---|---|---:|
-| `free_oss` | 547 | | `true` | 379 |
-| `freemium` | 46 | | `open_weights` | 173 |
-| `usage_based_api` | 25 | | `false` | 73 |
-| `free` | 6 | |  |  |
+| `free_oss` | 332 | | `true` | 237 |
+| `freemium` | 30 | | `open_weights` | 99 |
+| `usage_based_api` | 21 | | `false` | 53 |
+| `free` | 5 | |  |  |
 | `paid_consumer` | 1 | |  |  |
 
 ---
@@ -65,9 +60,7 @@ Cuando una misma familia de modelos/herramientas ofrece versiones activas bajo r
 
 | Familia | ID abierto/local | Nombre (abierto) | ID cerrado/cloud | Nombre (cerrado) |
 |---|---|---|---|---|
-| `krea` | `krea-2` | Krea2 | `krea-3` | Krea 3 |
 | `qwen-llm` | `qwen-4-open` | Qwen4-35B-A3B | `qwen-4-max-cloud` | Qwen4-Max |
-| `tencent-hy-llm` | `tencent-hy4-open` | Tencent HY4 Preview (Open Weights) | `tencent-hy4` | Tencent HY4 |
 
 Adicionalmente, **MiniMax M4** (`minimax-m4-cloud`) se clasifica actualmente como cerrado/API (`$0.80/$3.10` por 1M tokens) porque aunque MiniMax anunció pesos abiertos futuros, al `2026-12-24` el repositorio `MiniMax-AI/MiniMax-M4` aún no publica pesos ni licencia.
 
@@ -107,12 +100,19 @@ Se aplicaron **107** fusiones cronológicas acumulando `source_video_dates`, `so
 | Motivo (`reason`) | Cantidad | Descripción |
 |---|---:|---|
 | `paper_no_code` | 189 | Papers, blogs de investigación o páginas de proyecto sin código, pesos ni demo pública. |
+| `practical_prune_academic` | 92 | Implementación de paper académico con <500 estrellas en GitHub (poda práctica). |
+| `practical_prune_category` | 89 | Categoría fuera del foco de usuario individual (robotics, science_med, data_eval, infra_runtime o research de nicho). |
 | `sponsor` | 51 | Anuncios/patrocinios pagados al inicio o mitad del video (1 por episodio). |
 | `coming_soon_unreleased` | 39 | Proyectos marcados *code/weights coming soon* o repos placeholder solo con README al verificar hoy. |
-| `not_a_tool_or_service` | 29 | Pruebas matemáticas/Lean, clips de robótica en X, hardware, noticias S-1 o benchmarks sin herramienta. |
+| `not_a_tool_or_service` | 31 | Pruebas matemáticas/Lean, clips de robótica en X, hardware, noticias S-1 o benchmarks sin herramienta. |
+| `practical_prune_unknown_pricing` | 19 | Herramienta cerrada/cloud sin tarifa verificable (cost_details unknown). |
+| `practical_prune_stale_or_mismatched` | 15 | Repositorio archivado o enlace secundario/dependencia detectado en auditoría. |
 | `enterprise_only` | 11 | Servicios B2B/empresariales sin registro autoservicio ni tarifa pública de consumidor. |
+| `practical_prune_dataset` | 10 | Dataset sin aplicación directa como herramienta de usuario final. |
 | `dead_link` | 8 | Enlaces HTTP 404/401 o con error SSL sin reemplazo oficial verificable. |
+| `practical_prune_pre2026_stale` | 8 | Proyecto previo a 2026 sin actividad relevante en 2026 o con baja tracción. |
 | `closed_waitlist` | 2 | Listas de espera cerradas o betas privadas sin acceso público. |
+| `practical_prune_low_signal` | 1 | Proyecto con metadatos insuficientes o baja usabilidad práctica. |
 
 ---
 
@@ -120,57 +120,57 @@ Se aplicaron **107** fusiones cronológicas acumulando `source_video_dates`, `so
 
 | # | Fecha | ID | Playlist | Capítulos | Extraídas | Descartes | Título |
 |---:|---|---|---:|---:|---:|---:|---|
-| 1 | `2026-01-04` | [`7kPNA86G_GA`](https://www.youtube.com/watch?v=7kPNA86G_GA) | Sí | 15 | 9 | 7 | DeepSeek is back, realtime upscaler, realtime 3D worlds, top 3D generator, Qwen Image 2512: AI NEWS |
-| 2 | `2026-01-11` | [`qOr5-FrkElk`](https://www.youtube.com/watch?v=qOr5-FrkElk) | Sí | 17 | 10 | 4 | AI tutor agents, omnimodal video models, LTX-2 updates, long-term memory, video faceswap: AI NEWS |
-| 3 | `2026-01-18` | [`eHMVifFMq0Q`](https://www.youtube.com/watch?v=eHMVifFMq0Q) | Sí | 15 | 12 | 2 | Realtime AI video, open-source SUNO, next-level AI agents, realtime text-to-speech: AI NEWS |
-| 4 | `2026-01-25` | [`BYPlfLQm0CQ`](https://www.youtube.com/watch?v=BYPlfLQm0CQ) | Sí | 18 | 13 | 4 | Realtime AI voices, AI livestreamers, Blender 3D agents, realtime worlds, new top OCR: AI NEWS |
-| 5 | `2026-02-01` | [`7E1Utay5q9k`](https://www.youtube.com/watch?v=7E1Utay5q9k) | Sí | 18 | 13 | 5 | OpenClaw, realtime AI video games, agent swarms, AI Earth, new AI video models: AI NEWS |
-| 6 | `2026-02-08` | [`-D7o3E0eBf4`](https://www.youtube.com/watch?v=-D7o3E0eBf4) | Sí | 21 | 14 | 4 | Opus 4.6, GPT 5.3 Codex, StepFun, Qwen3 Coder, new deepfake AIs, new video tools: AI NEWS |
+| 1 | `2026-01-04` | [`7kPNA86G_GA`](https://www.youtube.com/watch?v=7kPNA86G_GA) | Sí | 15 | 9 | 11 | DeepSeek is back, realtime upscaler, realtime 3D worlds, top 3D generator, Qwen Image 2512: AI NEWS |
+| 2 | `2026-01-11` | [`qOr5-FrkElk`](https://www.youtube.com/watch?v=qOr5-FrkElk) | Sí | 17 | 10 | 6 | AI tutor agents, omnimodal video models, LTX-2 updates, long-term memory, video faceswap: AI NEWS |
+| 3 | `2026-01-18` | [`eHMVifFMq0Q`](https://www.youtube.com/watch?v=eHMVifFMq0Q) | Sí | 15 | 12 | 5 | Realtime AI video, open-source SUNO, next-level AI agents, realtime text-to-speech: AI NEWS |
+| 4 | `2026-01-25` | [`BYPlfLQm0CQ`](https://www.youtube.com/watch?v=BYPlfLQm0CQ) | Sí | 18 | 13 | 8 | Realtime AI voices, AI livestreamers, Blender 3D agents, realtime worlds, new top OCR: AI NEWS |
+| 5 | `2026-02-01` | [`7E1Utay5q9k`](https://www.youtube.com/watch?v=7E1Utay5q9k) | Sí | 18 | 13 | 6 | OpenClaw, realtime AI video games, agent swarms, AI Earth, new AI video models: AI NEWS |
+| 6 | `2026-02-08` | [`-D7o3E0eBf4`](https://www.youtube.com/watch?v=-D7o3E0eBf4) | Sí | 21 | 14 | 8 | Opus 4.6, GPT 5.3 Codex, StepFun, Qwen3 Coder, new deepfake AIs, new video tools: AI NEWS |
 | 7 | `2026-02-15` | [`hsQA5TSHZ7I`](https://www.youtube.com/watch?v=hsQA5TSHZ7I) | Sí | 24 | 11 | 6 | Seedance 2.0, RIP OpenClaw, Minimax M2.5, Google dominates, GLM-5, AI singing, new TTS: AI NEWS |
-| 8 | `2026-02-22` | [`fnMAIa2PEAk`](https://www.youtube.com/watch?v=fnMAIa2PEAk) | Sí | 18 | 11 | 4 | AI thought-to-text, Qwen 3.5, Lyria 3, realtime videos, 4D worlds, realtime TTS: AI NEWS |
-| 9 | `2026-03-01` | [`8grIT-xK50M`](https://www.youtube.com/watch?v=8grIT-xK50M) | Sí | 21 | 11 | 5 | Realtime AI waifus, Qwen 3.5, persistent memory, multiplayer gameplay, new image models: AI NEWS |
-| 10 | `2026-03-08` | [`KRE8JqTAEQk`](https://www.youtube.com/watch?v=KRE8JqTAEQk) | Sí | 22 | 15 | 5 | LTX 2.3, GPT 5.4, CUDA agent, realtime AI videos, new image models, 360 videos: AI NEWS |
-| 11 | `2026-03-15` | [`qWzo3ws0uWU`](https://www.youtube.com/watch?v=qWzo3ws0uWU) | Sí | 25 | 15 | 4 | AI maps, realtime 3D worlds, multi-shot videos, new TTS, new anime model: AI NEWS |
-| 12 | `2026-03-22` | [`HCVkBC1Vhcw`](https://www.youtube.com/watch?v=HCVkBC1Vhcw) | Sí | 27 | 16 | 2 | AI classrooms, self-evolving AI, Nvidia GTC, AI for polymarket, Google app builder: AI NEWS |
-| 13 | `2026-03-29` | [`6Il0CJx9yU8`](https://www.youtube.com/watch?v=6Il0CJx9yU8) | Sí | 25 | 15 | 6 | Robot waifus, RIP Sora, GLM-5.1, AI brain scans, Google realtime voice: AI NEWS |
-| 14 | `2026-04-05` | [`o5rGuknRw2A`](https://www.youtube.com/watch?v=o5rGuknRw2A) | Sí | 22 | 14 | 6 | Google’s open-source AI, Claude Code leaked, new Wan, new Qwen, image gen on phone: AI NEWS |
-| 15 | `2026-04-12` | [`1_5sSJK2rU0`](https://www.youtube.com/watch?v=1_5sSJK2rU0) | Sí | 19 | 9 | 8 | Claude Mythos, Deepseek v4, HappyHorse, Meta’s new AI, realtime video games: AI NEWS |
-| 16 | `2026-04-19` | [`G8fqduzB5lc`](https://www.youtube.com/watch?v=G8fqduzB5lc) | Sí | 20 | 12 | 4 | Claude Opus 4.7, Qwen 3.6, Happy Oyster, realtime 3D worlds, new Google TTS: AI NEWS |
-| 17 | `2026-04-26` | [`ZKfd9S9lOtc`](https://www.youtube.com/watch?v=ZKfd9S9lOtc) | Sí | 22 | 16 | 2 | The most insane week in AI |
-| 18 | `2026-05-03` | [`7r_WJ9xpne0`](https://www.youtube.com/watch?v=7r_WJ9xpne0) | Sí | 23 | 15 | 3 | Robot girlfriends, recursive AI agents, full AI research, Happy Horse: AI NEWS |
-| 19 | `2026-05-10` | [`quxnhOeRz7I`](https://www.youtube.com/watch?v=quxnhOeRz7I) | Sí | 22 | 13 | 6 | Self-evolving AI, robot fights, new GPT voice, new local image model, Gemma upgrade: AI NEWS |
-| 20 | `2026-05-17` | [`NnsQj2nDkKA`](https://www.youtube.com/watch?v=NnsQj2nDkKA) | Sí | 25 | 13 | 9 | Real gundams, top 3D generator, open-source world models, ChatGPT updates, new TTS: AI NEWS |
-| 21 | `2026-05-24` | [`pC6KHflGye0`](https://www.youtube.com/watch?v=pC6KHflGye0) | Sí | 23 | 16 | 6 | AI scientist, DNA editors, AI NPCs, new Qwen, open-source robots, new video editors: AI NEWS |
-| 22 | `2026-05-31` | [`RdqYvdT74i0`](https://www.youtube.com/watch?v=RdqYvdT74i0) | Sí | 25 | 18 | 5 | Self-improving AI, Opus 4.8, Nvidia bangers, game-ready 3D models, juggling robots: AI NEWS |
-| 23 | `2026-06-07` | [`CzxqQJOswvo`](https://www.youtube.com/watch?v=CzxqQJOswvo) | Sí | 25 | 18 | 5 | Full body waifus, AI dreams, realtime AI music, open-source Gemini Omni: AI NEWS |
-| 24 | `2026-06-14` | [`SxiRANj0xLs`](https://www.youtube.com/watch?v=SxiRANj0xLs) | Sí | 25 | 16 | 11 | RIP Claude Fable, open-source AI unleashed, full body avatars, new Google models, new TTS: AI NEWS |
-| 25 | `2026-06-21` | [`kkLlzQqa7MY`](https://www.youtube.com/watch?v=kkLlzQqa7MY) | Sí | 16 | 10 | 4 | New robot waifus, GLM 5.2 craze, AI spas, new world models, new science agents: AI NEWS |
-| 26 | `2026-06-28` | [`7c_ieWfAbrw`](https://www.youtube.com/watch?v=7c_ieWfAbrw) | Sí | 23 | 12 | 6 | GPT 5.6, Mythos ban lifted, realtime avatars, Seedance 2.5, brain ultrasound: AI NEWS |
-| 27 | `2026-07-05` | [`qtzzN8w2TvU`](https://www.youtube.com/watch?v=qtzzN8w2TvU) | Sí | 21 | 12 | 8 | Full body waifus, Claude Fable is back, LongCat 2.0, mind-reading AI, live video editing: AI NEWS |
-| 28 | `2026-07-12` | [`Ti1V7OI2Rro`](https://www.youtube.com/watch?v=Ti1V7OI2Rro) | Sí | 20 | 8 | 10 | Girlfriend simulators, GPT 5.6, Grok 4.5, Seedream 5.0, Muse Spark, robot surgery: AI NEWS |
-| 29 | `2026-07-19` | [`uQ2Hqg5MZ-8`](https://www.youtube.com/watch?v=uQ2Hqg5MZ-8) | Sí | 21 | 12 | 3 | Kimi K3, dancing waifus, robot UFC, song to MIDI, GPT Red, hoverboards: AI NEWS |
-| 30 | `2026-07-26` | [`fMaPaK4gcNE`](https://www.youtube.com/watch?v=fMaPaK4gcNE) | Sí | 20 | 8 | 9 | Claude Opus 5, GPT 6 hack, Flux 3, new Gemini, quantum breakthrough, new Qwen: AI NEWS |
-| 31 | `2026-08-02` | [`OrcBSpADCGk`](https://www.youtube.com/watch?v=OrcBSpADCGk) | Sí | 17 | 10 | 8 | New Deepseek, Seedance 2.5, Minimax H3, Gemini Robotics, AMD models: AI NEWS |
-| 32 | `2026-08-09` | [`uJgzFn0GT7M`](https://www.youtube.com/watch?v=uJgzFn0GT7M) | Sí | 18 | 11 | 4 | New 3D editors, open medical AI, AI symphony, Qwen 3.8, Wan Animate 2: AI NEWS |
-| 33 | `2026-08-16` | [`62HSUsS0ypo`](https://www.youtube.com/watch?v=62HSUsS0ypo) | Sí | 24 | 15 | 9 | New Deepseek, GLM 5.3, Grok 4.6, LTX 2.5, Qwen 3.8, Gemini 3.7: AI NEWS |
-| 34 | `2026-08-23` | [`rQ4yX5qNYdY`](https://www.youtube.com/watch?v=rQ4yX5qNYdY) | Sí | 23 | 8 | 6 | New AI waifus, new Deepseek, realtime worlds, Happy Shrimp, tiny TTS: AI NEWS |
-| 35 | `2026-08-30` | [`4wjHNgMLeyY`](https://www.youtube.com/watch?v=4wjHNgMLeyY) | Sí | 22 | 14 | 5 | Ox Alpha reveal, realtime Minimax, Qwen Next, Hy4, robot olympics: AI NEWS |
-| 36 | `2026-09-06` | [`ngyFRCNq0Yc`](https://www.youtube.com/watch?v=ngyFRCNq0Yc) | Sí | 20 | 10 | 9 | GPT 6 Astra, Claude Fable 5.1, Gemini 3.8, realtime Minimax, new world models: AI NEWS |
-| 37 | `2026-09-13` | [`nZYJdwM-_nI`](https://www.youtube.com/watch?v=nZYJdwM-_nI) | Sí | 21 | 13 | 7 | New Deepseek, human genome map, Navier Stokes, GPT finance, Suno v6, YuE2: AI NEWS |
-| 38 | `2026-09-20` | [`hygMRgnDD7w`](https://www.youtube.com/watch?v=hygMRgnDD7w) | Sí | 24 | 11 | 12 | OpenAI hacked, Jev, Google’s RSI, Qwen 3.8 Omni, Bonsai 2, new Gemini Live: AI NEWS |
-| 39 | `2026-09-27` | [`nX0fgBL3sIM`](https://www.youtube.com/watch?v=nX0fgBL3sIM) | Sí | 26 | 11 | 11 | Waifus incoming, GPT 6 Sol, Grok 4.7, Opus 5.5, Mimo 2.6, Step 5, OpenMuse: AI NEWS |
-| 40 | `2026-10-04` | [`lHmZoRHMZyM`](https://www.youtube.com/watch?v=lHmZoRHMZyM) | Sí | 28 | 21 | 8 | Gemini 4, GPT 6.1, Plasma conjecture, Napoleon code solved, OpenAI Dots, Claude Sonnet 5.5: AI NEWS |
-| 41 | `2026-10-11` | [`X0_GDOkLKzQ`](https://www.youtube.com/watch?v=X0_GDOkLKzQ) | Sí | 22 | 9 | 10 | New AI enzymes, 700+ math breakthroughs, AI for DNA mutations, room temp semiconductors: AI NEWS |
-| 42 | `2026-10-18` | [`tDWtcyeNNew`](https://www.youtube.com/watch?v=tDWtcyeNNew) | Sí | 27 | 20 | 6 | Quantum breakthrough, Gemini 4 Argon, MOSS Image, KLING 4, OpenAI spy, Muse Wonder: AI NEWS |
-| 43 | `2026-10-25` | [`EfyQOAJjx1A`](https://www.youtube.com/watch?v=EfyQOAJjx1A) | Sí | 24 | 18 | 3 | Cybersecurity chaos, AI for DNA, Kimi K3.1, Claude Duet, Dessa, Fibo 2, Minimax 3.1: AI NEWS |
-| 44 | `2026-11-01` | [`IGICYFyP_EI`](https://www.youtube.com/watch?v=IGICYFyP_EI) | Sí | 34 | 24 | 8 | AI finally sleeps, Gemini 4 Carbon, ETH cracked, energy-based models, Anthropic IPO: AI NEWS |
-| 45 | `2026-11-08` | [`9RIK3A24ZxA`](https://www.youtube.com/watch?v=9RIK3A24ZxA) | Sí | 33 | 26 | 5 | Weight space programming, new 3D models, Gemini Omni 1.2, GPT Image 2.6: AI NEWS |
-| 46 | `2026-11-15` | [`woWo80dPkVk`](https://www.youtube.com/watch?v=woWo80dPkVk) | No* | 27 | 20 | 6 | Gemini Carbon & Hydrogen, realtime voices, new TTS, new 3D generators: AI NEWS |
-| 47 | `2026-11-22` | [`bj3JTd-ezYg`](https://www.youtube.com/watch?v=bj3JTd-ezYg) | Sí | 28 | 20 | 5 | Riemann solved, unforced Navier-Stokes, realtime waifus, new GPT, Gemini Neon: AI NEWS |
-| 48 | `2026-11-29` | [`QiSvwja6nkA`](https://www.youtube.com/watch?v=QiSvwja6nkA) | Sí | 27 | 17 | 8 | Quantum gravity, GTA 6 cracked, VP vs VNP, Claude gets dumb, GLM 5.4: AI NEWS |
-| 49 | `2026-12-06` | [`QuMcMALeG8I`](https://www.youtube.com/watch?v=QuMcMALeG8I) | Sí | 31 | 18 | 12 | Cryptography crisis, exotic spheres, Minimax M4, Qwen4 35B, Gemini 4 Live: AI NEWS |
-| 50 | `2026-12-13` | [`8lfNEwiC9z0`](https://www.youtube.com/watch?v=8lfNEwiC9z0) | Sí | 34 | 23 | 10 | GPT 6.3 Astra, HappyWan, Nano Banana 3, Vidu S3, ACE Music: AI NEWS |
-| 51 | `2026-12-20` | [`_mWaFIeaLiU`](https://www.youtube.com/watch?v=_mWaFIeaLiU) | Sí | 41 | 26 | 14 | Skydive, realtime waifus, Gemini Helium, Kling 4.5, Seedance 2.6, Lyria 4, new math: AI NEWS |
+| 8 | `2026-02-22` | [`fnMAIa2PEAk`](https://www.youtube.com/watch?v=fnMAIa2PEAk) | Sí | 18 | 11 | 9 | AI thought-to-text, Qwen 3.5, Lyria 3, realtime videos, 4D worlds, realtime TTS: AI NEWS |
+| 9 | `2026-03-01` | [`8grIT-xK50M`](https://www.youtube.com/watch?v=8grIT-xK50M) | Sí | 21 | 11 | 13 | Realtime AI waifus, Qwen 3.5, persistent memory, multiplayer gameplay, new image models: AI NEWS |
+| 10 | `2026-03-08` | [`KRE8JqTAEQk`](https://www.youtube.com/watch?v=KRE8JqTAEQk) | Sí | 22 | 15 | 11 | LTX 2.3, GPT 5.4, CUDA agent, realtime AI videos, new image models, 360 videos: AI NEWS |
+| 11 | `2026-03-15` | [`qWzo3ws0uWU`](https://www.youtube.com/watch?v=qWzo3ws0uWU) | Sí | 25 | 15 | 11 | AI maps, realtime 3D worlds, multi-shot videos, new TTS, new anime model: AI NEWS |
+| 12 | `2026-03-22` | [`HCVkBC1Vhcw`](https://www.youtube.com/watch?v=HCVkBC1Vhcw) | Sí | 27 | 16 | 8 | AI classrooms, self-evolving AI, Nvidia GTC, AI for polymarket, Google app builder: AI NEWS |
+| 13 | `2026-03-29` | [`6Il0CJx9yU8`](https://www.youtube.com/watch?v=6Il0CJx9yU8) | Sí | 25 | 15 | 13 | Robot waifus, RIP Sora, GLM-5.1, AI brain scans, Google realtime voice: AI NEWS |
+| 14 | `2026-04-05` | [`o5rGuknRw2A`](https://www.youtube.com/watch?v=o5rGuknRw2A) | Sí | 22 | 14 | 9 | Google’s open-source AI, Claude Code leaked, new Wan, new Qwen, image gen on phone: AI NEWS |
+| 15 | `2026-04-12` | [`1_5sSJK2rU0`](https://www.youtube.com/watch?v=1_5sSJK2rU0) | Sí | 19 | 9 | 13 | Claude Mythos, Deepseek v4, HappyHorse, Meta’s new AI, realtime video games: AI NEWS |
+| 16 | `2026-04-19` | [`G8fqduzB5lc`](https://www.youtube.com/watch?v=G8fqduzB5lc) | Sí | 20 | 12 | 7 | Claude Opus 4.7, Qwen 3.6, Happy Oyster, realtime 3D worlds, new Google TTS: AI NEWS |
+| 17 | `2026-04-26` | [`ZKfd9S9lOtc`](https://www.youtube.com/watch?v=ZKfd9S9lOtc) | Sí | 22 | 16 | 9 | The most insane week in AI |
+| 18 | `2026-05-03` | [`7r_WJ9xpne0`](https://www.youtube.com/watch?v=7r_WJ9xpne0) | Sí | 23 | 15 | 6 | Robot girlfriends, recursive AI agents, full AI research, Happy Horse: AI NEWS |
+| 19 | `2026-05-10` | [`quxnhOeRz7I`](https://www.youtube.com/watch?v=quxnhOeRz7I) | Sí | 22 | 13 | 13 | Self-evolving AI, robot fights, new GPT voice, new local image model, Gemma upgrade: AI NEWS |
+| 20 | `2026-05-17` | [`NnsQj2nDkKA`](https://www.youtube.com/watch?v=NnsQj2nDkKA) | Sí | 25 | 13 | 13 | Real gundams, top 3D generator, open-source world models, ChatGPT updates, new TTS: AI NEWS |
+| 21 | `2026-05-24` | [`pC6KHflGye0`](https://www.youtube.com/watch?v=pC6KHflGye0) | Sí | 23 | 16 | 13 | AI scientist, DNA editors, AI NPCs, new Qwen, open-source robots, new video editors: AI NEWS |
+| 22 | `2026-05-31` | [`RdqYvdT74i0`](https://www.youtube.com/watch?v=RdqYvdT74i0) | Sí | 25 | 18 | 9 | Self-improving AI, Opus 4.8, Nvidia bangers, game-ready 3D models, juggling robots: AI NEWS |
+| 23 | `2026-06-07` | [`CzxqQJOswvo`](https://www.youtube.com/watch?v=CzxqQJOswvo) | Sí | 25 | 18 | 9 | Full body waifus, AI dreams, realtime AI music, open-source Gemini Omni: AI NEWS |
+| 24 | `2026-06-14` | [`SxiRANj0xLs`](https://www.youtube.com/watch?v=SxiRANj0xLs) | Sí | 25 | 16 | 19 | RIP Claude Fable, open-source AI unleashed, full body avatars, new Google models, new TTS: AI NEWS |
+| 25 | `2026-06-21` | [`kkLlzQqa7MY`](https://www.youtube.com/watch?v=kkLlzQqa7MY) | Sí | 16 | 10 | 8 | New robot waifus, GLM 5.2 craze, AI spas, new world models, new science agents: AI NEWS |
+| 26 | `2026-06-28` | [`7c_ieWfAbrw`](https://www.youtube.com/watch?v=7c_ieWfAbrw) | Sí | 23 | 12 | 11 | GPT 5.6, Mythos ban lifted, realtime avatars, Seedance 2.5, brain ultrasound: AI NEWS |
+| 27 | `2026-07-05` | [`qtzzN8w2TvU`](https://www.youtube.com/watch?v=qtzzN8w2TvU) | Sí | 21 | 12 | 15 | Full body waifus, Claude Fable is back, LongCat 2.0, mind-reading AI, live video editing: AI NEWS |
+| 28 | `2026-07-12` | [`Ti1V7OI2Rro`](https://www.youtube.com/watch?v=Ti1V7OI2Rro) | Sí | 20 | 8 | 13 | Girlfriend simulators, GPT 5.6, Grok 4.5, Seedream 5.0, Muse Spark, robot surgery: AI NEWS |
+| 29 | `2026-07-19` | [`uQ2Hqg5MZ-8`](https://www.youtube.com/watch?v=uQ2Hqg5MZ-8) | Sí | 21 | 12 | 6 | Kimi K3, dancing waifus, robot UFC, song to MIDI, GPT Red, hoverboards: AI NEWS |
+| 30 | `2026-07-26` | [`fMaPaK4gcNE`](https://www.youtube.com/watch?v=fMaPaK4gcNE) | Sí | 20 | 8 | 13 | Claude Opus 5, GPT 6 hack, Flux 3, new Gemini, quantum breakthrough, new Qwen: AI NEWS |
+| 31 | `2026-08-02` | [`OrcBSpADCGk`](https://www.youtube.com/watch?v=OrcBSpADCGk) | Sí | 17 | 10 | 11 | New Deepseek, Seedance 2.5, Minimax H3, Gemini Robotics, AMD models: AI NEWS |
+| 32 | `2026-08-09` | [`uJgzFn0GT7M`](https://www.youtube.com/watch?v=uJgzFn0GT7M) | Sí | 18 | 11 | 7 | New 3D editors, open medical AI, AI symphony, Qwen 3.8, Wan Animate 2: AI NEWS |
+| 33 | `2026-08-16` | [`62HSUsS0ypo`](https://www.youtube.com/watch?v=62HSUsS0ypo) | Sí | 24 | 15 | 11 | New Deepseek, GLM 5.3, Grok 4.6, LTX 2.5, Qwen 3.8, Gemini 3.7: AI NEWS |
+| 34 | `2026-08-23` | [`rQ4yX5qNYdY`](https://www.youtube.com/watch?v=rQ4yX5qNYdY) | Sí | 23 | 8 | 7 | New AI waifus, new Deepseek, realtime worlds, Happy Shrimp, tiny TTS: AI NEWS |
+| 35 | `2026-08-30` | [`4wjHNgMLeyY`](https://www.youtube.com/watch?v=4wjHNgMLeyY) | Sí | 22 | 14 | 8 | Ox Alpha reveal, realtime Minimax, Qwen Next, Hy4, robot olympics: AI NEWS |
+| 36 | `2026-09-06` | [`ngyFRCNq0Yc`](https://www.youtube.com/watch?v=ngyFRCNq0Yc) | Sí | 20 | 10 | 10 | GPT 6 Astra, Claude Fable 5.1, Gemini 3.8, realtime Minimax, new world models: AI NEWS |
+| 37 | `2026-09-13` | [`nZYJdwM-_nI`](https://www.youtube.com/watch?v=nZYJdwM-_nI) | Sí | 21 | 13 | 14 | New Deepseek, human genome map, Navier Stokes, GPT finance, Suno v6, YuE2: AI NEWS |
+| 38 | `2026-09-20` | [`hygMRgnDD7w`](https://www.youtube.com/watch?v=hygMRgnDD7w) | Sí | 24 | 11 | 16 | OpenAI hacked, Jev, Google’s RSI, Qwen 3.8 Omni, Bonsai 2, new Gemini Live: AI NEWS |
+| 39 | `2026-09-27` | [`nX0fgBL3sIM`](https://www.youtube.com/watch?v=nX0fgBL3sIM) | Sí | 26 | 11 | 12 | Waifus incoming, GPT 6 Sol, Grok 4.7, Opus 5.5, Mimo 2.6, Step 5, OpenMuse: AI NEWS |
+| 40 | `2026-10-04` | [`lHmZoRHMZyM`](https://www.youtube.com/watch?v=lHmZoRHMZyM) | Sí | 28 | 21 | 15 | Gemini 4, GPT 6.1, Plasma conjecture, Napoleon code solved, OpenAI Dots, Claude Sonnet 5.5: AI NEWS |
+| 41 | `2026-10-11` | [`X0_GDOkLKzQ`](https://www.youtube.com/watch?v=X0_GDOkLKzQ) | Sí | 22 | 9 | 16 | New AI enzymes, 700+ math breakthroughs, AI for DNA mutations, room temp semiconductors: AI NEWS |
+| 42 | `2026-10-18` | [`tDWtcyeNNew`](https://www.youtube.com/watch?v=tDWtcyeNNew) | Sí | 27 | 20 | 12 | Quantum breakthrough, Gemini 4 Argon, MOSS Image, KLING 4, OpenAI spy, Muse Wonder: AI NEWS |
+| 43 | `2026-10-25` | [`EfyQOAJjx1A`](https://www.youtube.com/watch?v=EfyQOAJjx1A) | Sí | 24 | 18 | 10 | Cybersecurity chaos, AI for DNA, Kimi K3.1, Claude Duet, Dessa, Fibo 2, Minimax 3.1: AI NEWS |
+| 44 | `2026-11-01` | [`IGICYFyP_EI`](https://www.youtube.com/watch?v=IGICYFyP_EI) | Sí | 34 | 24 | 14 | AI finally sleeps, Gemini 4 Carbon, ETH cracked, energy-based models, Anthropic IPO: AI NEWS |
+| 45 | `2026-11-08` | [`9RIK3A24ZxA`](https://www.youtube.com/watch?v=9RIK3A24ZxA) | Sí | 33 | 26 | 16 | Weight space programming, new 3D models, Gemini Omni 1.2, GPT Image 2.6: AI NEWS |
+| 46 | `2026-11-15` | [`woWo80dPkVk`](https://www.youtube.com/watch?v=woWo80dPkVk) | No* | 27 | 20 | 7 | Gemini Carbon & Hydrogen, realtime voices, new TTS, new 3D generators: AI NEWS |
+| 47 | `2026-11-22` | [`bj3JTd-ezYg`](https://www.youtube.com/watch?v=bj3JTd-ezYg) | Sí | 28 | 20 | 7 | Riemann solved, unforced Navier-Stokes, realtime waifus, new GPT, Gemini Neon: AI NEWS |
+| 48 | `2026-11-29` | [`QiSvwja6nkA`](https://www.youtube.com/watch?v=QiSvwja6nkA) | Sí | 27 | 17 | 15 | Quantum gravity, GTA 6 cracked, VP vs VNP, Claude gets dumb, GLM 5.4: AI NEWS |
+| 49 | `2026-12-06` | [`QuMcMALeG8I`](https://www.youtube.com/watch?v=QuMcMALeG8I) | Sí | 31 | 18 | 21 | Cryptography crisis, exotic spheres, Minimax M4, Qwen4 35B, Gemini 4 Live: AI NEWS |
+| 50 | `2026-12-13` | [`8lfNEwiC9z0`](https://www.youtube.com/watch?v=8lfNEwiC9z0) | Sí | 34 | 23 | 17 | GPT 6.3 Astra, HappyWan, Nano Banana 3, Vidu S3, ACE Music: AI NEWS |
+| 51 | `2026-12-20` | [`_mWaFIeaLiU`](https://www.youtube.com/watch?v=_mWaFIeaLiU) | Sí | 41 | 26 | 18 | Skydive, realtime waifus, Gemini Helium, Kling 4.5, Seedance 2.6, Lyria 4, new math: AI NEWS |
 
 *Notas de cobertura:*
 - `ZKfd9S9lOtc` (`2026-04-26`, *The most insane week in AI*) se incluyó pese a no contener `: AI NEWS` en el título porque es la recopilación dominical de esa semana y aparece en la playlist `AI News & Research`.

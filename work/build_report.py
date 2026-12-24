@@ -124,6 +124,13 @@ reason_desc = {
     "dead_link": "Enlaces HTTP 404/401 o con error SSL sin reemplazo oficial verificable.",
     "enterprise_only": "Servicios B2B/empresariales sin registro autoservicio ni tarifa pública de consumidor.",
     "closed_waitlist": "Listas de espera cerradas o betas privadas sin acceso público.",
+    "practical_prune_academic": "Implementación de paper académico con <500 estrellas en GitHub (poda práctica).",
+    "practical_prune_category": "Categoría fuera del foco de usuario individual (robotics, science_med, data_eval, infra_runtime o research de nicho).",
+    "practical_prune_unknown_pricing": "Herramienta cerrada/cloud sin tarifa verificable (cost_details unknown).",
+    "practical_prune_stale_or_mismatched": "Repositorio archivado o enlace secundario/dependencia detectado en auditoría.",
+    "practical_prune_dataset": "Dataset sin aplicación directa como herramienta de usuario final.",
+    "practical_prune_pre2026_stale": "Proyecto previo a 2026 sin actividad relevante en 2026 o con baja tracción.",
+    "practical_prune_low_signal": "Proyecto con metadatos insuficientes o baja usabilidad práctica.",
 }
 for k, v in MERGE["excluded_by_reason"].items():
     lines.append(f"| `{k}` | {v} | {reason_desc.get(k, '')} |")

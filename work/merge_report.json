@@ -2,7 +2,7 @@
   "generated_at": "2026-12-24",
   "included_videos": 51,
   "raw_extracted_mentions": 732,
-  "final_unique_entries": 625,
+  "final_unique_entries": 389,
   "overlap_merges_count": 107,
   "overlap_merges_sample": [
     {
@@ -288,66 +288,66 @@
   ],
   "dual_regime_splits": [
     {
-      "family": "krea",
-      "open_id": "krea-2",
-      "open_name": "Krea2",
-      "closed_id": "krea-3",
-      "closed_name": "Krea 3"
-    },
-    {
       "family": "qwen-llm",
       "open_id": "qwen-4-open",
       "open_name": "Qwen4-35B-A3B",
       "closed_id": "qwen-4-max-cloud",
       "closed_name": "Qwen4-Max"
-    },
-    {
-      "family": "tencent-hy-llm",
-      "open_id": "tencent-hy4-open",
-      "open_name": "Tencent HY4 Preview (Open Weights)",
-      "closed_id": "tencent-hy4",
-      "closed_name": "Tencent HY4"
     }
   ],
-  "excluded_total": 329,
+  "excluded_total": 565,
   "excluded_by_reason": {
     "paper_no_code": 189,
+    "practical_prune_academic": 92,
+    "practical_prune_category": 89,
     "sponsor": 51,
     "coming_soon_unreleased": 39,
-    "not_a_tool_or_service": 29,
+    "not_a_tool_or_service": 31,
+    "practical_prune_unknown_pricing": 19,
+    "practical_prune_stale_or_mismatched": 15,
     "enterprise_only": 11,
+    "practical_prune_dataset": 10,
     "dead_link": 8,
-    "closed_waitlist": 2
+    "practical_prune_pre2026_stale": 8,
+    "closed_waitlist": 2,
+    "practical_prune_low_signal": 1
   },
   "category_counts": {
-    "3d_world": 99,
-    "video_gen": 88,
-    "image_gen": 78,
-    "llm": 63,
-    "robotics": 41,
-    "coding": 41,
-    "voice_tts": 40,
-    "agents": 37,
-    "audio_music": 33,
-    "other": 33,
-    "infra_runtime": 22,
-    "science_med": 18,
-    "vision_ocr": 13,
-    "productivity": 9,
+    "3d_world": 67,
+    "image_gen": 59,
+    "llm": 56,
+    "video_gen": 53,
+    "voice_tts": 36,
+    "agents": 33,
+    "coding": 32,
+    "audio_music": 28,
+    "vision_ocr": 12,
+    "productivity": 6,
     "search_rag": 4,
-    "security": 3,
-    "data_eval": 3
+    "security": 3
   },
   "pricing_counts": {
-    "free_oss": 547,
-    "freemium": 46,
-    "usage_based_api": 25,
-    "free": 6,
+    "free_oss": 332,
+    "freemium": 30,
+    "usage_based_api": 21,
+    "free": 5,
     "paid_consumer": 1
   },
   "open_source_counts": {
-    "true": 379,
-    "open_weights": 173,
-    "false": 73
+    "true": 237,
+    "open_weights": 99,
+    "false": 53
+  },
+  "pre_prune_unique_entries": 625,
+  "practical_pruned_count": 236,
+  "practical_pruned_by_reason": {
+    "practical_prune_academic": 92,
+    "practical_prune_category": 89,
+    "practical_prune_unknown_pricing": 19,
+    "practical_prune_stale_or_mismatched": 15,
+    "practical_prune_dataset": 10,
+    "practical_prune_pre2026_stale": 8,
+    "not_a_tool_or_service": 2,
+    "practical_prune_low_signal": 1
   }
 }
